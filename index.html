@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="SkyTravel - International flight booking with identity verification.">
+    <title>SkyTravel | Flights</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; color: #333; }
+        
+        header { background: white; padding: 20px 0; text-align: center; border-bottom: 2px solid #0052cc; }
+        .logo { color: #0052cc; font-size: 32px; font-weight: bold; margin-bottom: 10px; display: block; text-decoration: none;}
+        nav a { margin: 0 15px; text-decoration: none; color: #0052cc; font-weight: bold; font-size: 18px; }
+
+        .step-container { display: none; }
+        .active-step { display: block; }
+
+        .hero { background-color: #808080; color: white; padding: 100px 20px; text-align: center; }
+        .hero h1 { font-size: 42px; margin: 0 0 20px 0; }
+
+        .search-container {
+            background: white; max-width: 850px; margin: -60px auto 50px auto;
+            padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex; justify-content: space-around; align-items: flex-end; gap: 15px;
+        }
+        .input-group { text-align: left; flex: 1; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .input-group input, .input-group select { padding: 12px; border: 1px solid #ccc; border-radius: 5px; width: 100%; font-size: 16px; }
+
+        .search-btn { background-color: #ff5e1f; color: white; border: none; padding: 12px 40px; border-radius: 8px; font-size: 18px; cursor: pointer; font-weight: bold; }
+
+        .form-card { 
+            background: white; max-width: 600px; margin: 50px auto; padding: 40px; 
+            border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        .form-card h2 { color: #0052cc; text-align: center; }
+        .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .form-group { text-align: left; flex: 1; margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        
+        .btn-confirm { background-color: #0052cc; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .btn-pay { background-color: #00cc66; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 18px; }
+        
+        .methods { text-align: center; margin-bottom: 20px; }
+        .methods img { height: 30px; margin: 10px; opacity: 0.8; }
+        footer { text-align: center; padding: 40px; color: #888; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">SkyTravel</a>
+        <nav>
+            <a href="index.html" style="border-bottom: 2px solid #0052cc;">Flights</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="car-rental.html">Car Rental</a>
+            <a href="activities.html">Activities</a>
+        </nav>
+    </header>
+
+    <div id="flight-step1" class="step-container active-step">
+        <div class="hero">
+            <h1>Ready for your next adventure?</h1>
+            <p>Select your destination to begin the secure booking process.</p>
+        </div>
+        <div class="search-container">
+            <div class="input-group">
+                <label>From:</label>
+                <input type="text" value="Singapore (SIN)" readonly style="background:#f9f9f9;">
+            </div>
+            <div class="input-group">
+                <label>To (Destination):</label>
+                <select id="destination">
+                    <option value="" disabled selected>Select country</option>
+                    <option value="Indonesia">Indonesia (JKTA)</option>
+                    <option value="Japan">Japan (HND)</option>
+                    <option value="South Korea">South Korea (ICN)</option>
+                    <option value="United States">United States (LAX)</option>
+                    <option value="United Kingdom">United Kingdom (LHR)</option>
+                </select>
+            </div>
+            <button class="search-btn" onclick="checkDestination()">Book Flight</button>
+        </div>
+    </div>
+
+    <div id="flight-step2" class="step-container">
+        <div class="form-card">
+            <h2>Traveler Identity</h2>
+            <p style="text-align:center; color:#666;">Required for: <span id="summary-dest" style="font-weight:bold; color:#0052cc;"></span></p>
+            <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+            
+            <div class="form-group">
+                <label>Full Name (as on Passport)</label>
+                <input type="text" placeholder="e.g. Johnathan Doe">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Passport Number</label>
+                    <input type="text" placeholder="E-XXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Passport Expiry</label>
+                    <input type="text" placeholder="MM/YYYY">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Visa Reference Number</label>
+                    <input type="text" placeholder="V-12345678">
+                </div>
+                <div class="form-group">
+                    <label>Visa Expiry Date</label>
+                    <input type="text" placeholder="MM/YYYY">
+                </div>
+            </div>
+
+            <button class="btn-confirm" onclick="showFlightStep(3)">PROCEED TO PAYMENT</button>
+        </div>
+    </div>
+
+    <div id="flight-step3" class="step-container">
+        <div class="form-card">
+            <h2>Secure Payment</h2>
+            <div class="methods">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Master">
+            </div>
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" placeholder="Name on card">
+            </div>
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="form-row">
+                <div class="form-group"><input type="text" placeholder="MM/YY"></div>
+                <div class="form-group"><input type="password" placeholder="CVC"></div>
+            </div>
+            <button class="btn-pay" onclick="alert('Booking Confirmed! Passport and Visa details verified.')">CONFIRM BOOKING</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SkyTravel Project</p>
+    </footer>
+
+    <script>
+        function checkDestination() {
+            var dest = document.getElementById("destination").value;
+            if(dest === "") {
+                alert("Please select your destination country first.");
+            } else {
+                document.getElementById('summary-dest').innerText = dest;
+                showFlightStep(2);
+            }
+        }
+
+        function showFlightStep(step) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active-step'));
+            document.getElementById('flight-step' + step).classList.add('active-step');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkyTravel | Activities & Tours</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; color: #333; }
+        header { background: white; padding: 20px 0; text-align: center; border-bottom: 2px solid #0052cc; }
+        .logo { color: #0052cc; font-size: 32px; font-weight: bold; text-decoration: none; display: block; margin-bottom: 10px; }
+        nav a { margin: 0 15px; text-decoration: none; color: #0052cc; font-weight: bold; font-size: 18px; }
+
+        .step-container { display: none; }
+        .active-step { display: block; }
+
+        .hero { background-color: #808080; color: white; padding: 40px 20px; text-align: center; }
+        
+        .main-content { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+
+        /* Video Section */
+        .video-section { background: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        .vip-status-bar { 
+            background: #eef4ff; padding: 15px; border-radius: 10px; margin-bottom: 25px;
+            display: flex; justify-content: center; align-items: center; gap: 15px; border: 1px solid #0052cc;
+        }
+
+        /* Activity Grid */
+        .activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .activity-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .activity-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .price-tag { font-weight: bold; color: #0052cc; font-size: 18px; display: block; margin: 10px 0; }
+        
+        .btn-book { background: #ff5e1f; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-free { background: #00cc66; }
+
+        /* Forms */
+        .form-card { background: white; max-width: 500px; margin: 40px auto; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-next { background: #0052cc; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">SkyTravel</a>
+        <nav>
+            <a href="index.html">Flights</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="car-rental.html">Car Rental</a>
+            <a href="activities.html" style="border-bottom: 2px solid #0052cc;">Activities</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Experience Premium Luxury</h1>
+        <p>Explore our world-class facilities through our virtual tour.</p>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="act-step1" class="step-container active-step">
+            
+            <div class="video-section">
+                <h3 style="text-align: center; color: #0052cc;">Virtual Hotel Tour</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/qemqQHaeCYo?si=4ENAFtDr9JKQUijB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="vip-status-bar">
+                <span>Select your Status:</span>
+                <select id="vipToggle" onchange="updatePrices()">
+                    <option value="no">Standard Guest</option>
+                    <option value="yes">VIP Member</option>
+                </select>
+            </div>
+
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=500" alt="Pool">
+                    <div class="card-content">
+                        <h3>Infinity Pool</h3>
+                        <p>Relax in our temperature-controlled rooftop infinity pool.</p>
+                        <span class="price-tag" id="pool-price">$25.00</span>
+                        <button class="btn-book" id="pool-btn" onclick="handleBooking('pool')">BOOK NOW</button>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500" alt="Spa">
+                    <div class="card-content">
+                        <h3>Luxury Spa & Wellness</h3>
+                        <p>Premium massage and aromatherapy treatments.</p>
+                        <span class="price-tag">$80.00</span>
+                        <button class="btn-book" onclick="handleBooking('paid')">BOOK NOW</button>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" alt="Gym">
+                    <div class="card-content">
+                        <h3>Fitness Center</h3>
+                        <p>State-of-the-art gym equipment and personal trainers.</p>
+                        <span class="price-tag">$15.00</span>
+                        <button class="btn-book" onclick="handleBooking('paid')">BOOK NOW</button>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500" alt="Dining">
+                    <div class="card-content">
+                        <h3>Exclusive Fine Dining</h3>
+                        <p>Gourmet meals prepared by world-class chefs.</p>
+                        <span class="price-tag">$120.00</span>
+                        <button class="btn-book" onclick="handleBooking('paid')">BOOK NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="act-step2" class="step-container">
+            <div class="form-card">
+                <h2>Guest Verification</h2>
+                <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe"></div>
+                <div class="form-group"><label>Passport / ID</label><input type="text" placeholder="Number"></div>
+                <button class="btn-next" id="identity-next-btn">CONTINUE</button>
+            </div>
+        </div>
+
+        <div id="act-step3" class="step-container">
+            <div class="form-card">
+                <h2>Secure Payment</h2>
+                <div class="form-group"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+                <button class="btn-next" style="background:#00cc66;" onclick="alert('Activity Booked Successfully!')">CONFIRM & PAY</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let isVip = false;
+
+        function updatePrices() {
+            const status = document.getElementById('vipToggle').value;
+            const poolPrice = document.getElementById('pool-price');
+            const poolBtn = document.getElementById('pool-btn');
+
+            if (status === 'yes') {
+                isVip = true;
+                poolPrice.innerHTML = '<span style="color:#00cc66;">FREE (VIP)</span>';
+                poolBtn.innerText = "CLAIM FREE ACCESS";
+                poolBtn.classList.add('btn-free');
+            } else {
+                isVip = false;
+                poolPrice.innerText = "$25.00";
+                poolBtn.innerText = "BOOK NOW";
+                poolBtn.classList.remove('btn-free');
+            }
+        }
+
+        function handleBooking(type) {
+            showStep(2);
+            const nextBtn = document.getElementById('identity-next-btn');
+            
+            if (type === 'pool' && isVip) {
+                nextBtn.onclick = function() {
+                    alert('VIP Access Confirmed! Enjoy your complimentary pool access.');
+                    location.reload();
+                };
+            } else {
+                nextBtn.onclick = function() { showStep(3); };
+            }
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active-step'));
+            document.getElementById('act-step' + step).classList.add('active-step');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>

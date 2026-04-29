@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkyTravel | Car Rental</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; }
+        header { background: white; padding: 20px 0; text-align: center; border-bottom: 2px solid #0052cc; }
+        .logo { color: #0052cc; font-size: 32px; font-weight: bold; text-decoration: none; display: block; margin-bottom: 10px; }
+        nav a { margin: 0 15px; text-decoration: none; color: #0052cc; font-weight: bold; font-size: 18px; }
+        
+        .main-content { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .step-container { display: none; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+        .active-step { display: block; }
+
+        .car-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; display: flex; gap: 20px; align-items: center; text-align: left; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .car-card img { width: 250px; height: 150px; border-radius: 8px; object-fit: cover; }
+        .btn-rent { background: #ff5e1f; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        .form-group { text-align: left; margin: 15px auto; max-width: 400px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-pay { background: #00cc66; color: white; border: none; padding: 15px; width: 100%; max-width: 400px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">SkyTravel</a>
+        <nav>
+            <a href="index.html">Flights</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="car-rental.html" style="border-bottom: 2px solid #0052cc;">Car Rental</a>
+            <a href="activities.html">Activities</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div id="car-step1" class="step-container active-step" style="background:transparent; box-shadow:none; padding:0;">
+            <div style="background:#808080; color:white; padding:40px; border-radius:10px; text-align:center; margin-bottom:20px;"><h1>Rent a Car</h1></div>
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500" alt="Economy">
+                <div style="flex:1;"><h3>Economy Compact</h3><p>$45 / Day</p></div>
+                <button class="btn-rent" onclick="showCarStep(2)">RENT NOW</button>
+            </div>
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500" alt="SUV">
+                <div style="flex:1;"><h3>Luxury SUV</h3><p>$95 / Day</p></div>
+                <button class="btn-rent" onclick="showCarStep(2)">RENT NOW</button>
+            </div>
+        </div>
+
+        <div id="car-step2" class="step-container">
+            <h2>Driver Information</h2>
+            <div class="form-group"><input type="text" placeholder="Full Name"></div>
+            <div class="form-group"><input type="text" placeholder="Driver's License Number"></div>
+            <button class="btn-pay" onclick="showCarStep(3)" style="background:#0052cc">CONTINUE</button>
+        </div>
+
+        <div id="car-step3" class="step-container">
+            <h2>Payment Method</h2>
+            <div class="form-group"><input type="text" placeholder="Card Number"></div>
+            <div class="form-group" style="display:flex; gap:10px;"><input type="text" placeholder="MM/YY"><input type="password" placeholder="CVC"></div>
+            <button class="btn-pay" onclick="alert('Car Rental Confirmed!')">CONFIRM & PAY</button>
+        </div>
+    </div>
+
+    <script>
+        function showCarStep(step) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active-step'));
+            document.getElementById('car-step' + step).classList.add('active-step');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
